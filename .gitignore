@@ -1,0 +1,15 @@
+# Never commit reference APKs, secrets, or local build intermediates
+/tmp/
+ref_apk/
+*.apk
+*.aab
+*.keystore
+*.jks
+*.p12
+.env
+.env.*
+artifacts_out/
+.godot/
+__pycache__/
+*.pyc
+*.mp4

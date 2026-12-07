@@ -1,0 +1,53 @@
+{
+  "project": "BoltCraft: Screw Master",
+  "repo": "pocketagent98-ai/boltcraft-screw-master",
+  "target_release_tag": "v1.0.0-boltcraft-screw-master",
+  "hf_vault_repo": "Kumarverma11/apex-drift-studio-vault",
+  "hf_spec_prefix": "projects/boltcraft_screw_master/spec",
+  "hf_final_prefix": "projects/boltcraft_screw_master/final",
+  "reference_package_id": "com.fc.nut.screw.bolt.washer.fastener.puzzle",
+  "craft_anything_version": "0.6.1",
+  "godot_version": "4.8",
+  "android_sdk_api": 36,
+  "required_secrets": [
+    "NVIDIA_API_KEY",
+    "GEMINI_API_KEY",
+    "HF_TOKEN",
+    "STUDIO_PAT"
+  ],
+  "consecutive_error_count": 0,
+  "last_error_signature": "",
+  "qa_scorecard": null,
+  "stages": [
+    {
+      "id": "stage_0_secrets_check",
+      "name": "Verify Repository Actions Secrets",
+      "status": "pending",
+      "notes": ""
+    },
+    {
+      "id": "stage_1_cleanroom_spec",
+      "name": "Craft Anything Cleanroom Reference Analysis & 7 Spec Files",
+      "status": "pending",
+      "notes": ""
+    },
+    {
+      "id": "stage_2_godot_build",
+      "name": "Build 100% Original Godot 4.8 Anti-Demo Game (30+ Solvable Levels)",
+      "status": "pending",
+      "notes": ""
+    },
+    {
+      "id": "stage_3_qa_walkthrough",
+      "name": "Gate 1 Headless + Gate 2 4-10m Walkthrough Video + Gate 3 Video+Audio QA (>=8.0)",
+      "status": "pending",
+      "notes": ""
+    },
+    {
+      "id": "stage_4_android_export_release",
+      "name": "Export Signed APK/AAB, Security/Copyright Audit & Publish GitHub Release + HF Archive",
+      "status": "pending",
+      "notes": ""
+    }
+  ]
+}

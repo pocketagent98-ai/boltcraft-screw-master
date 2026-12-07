@@ -1,0 +1,43 @@
+name: BoltCraft Screw Master Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: 'Stage to execute (auto, secrets_check, stage_1_cleanroom_spec, stage_2_godot_build, stage_3_qa_walkthrough, stage_4_android_export_release)'
+        required: false
+        default: 'auto'
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  run_pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Execute Thin Wrapper Entry Point
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          STUDIO_PAT: ${{ secrets.STUDIO_PAT }}
+          TARGET_STAGE: ${{ github.event.inputs.stage || 'auto' }}
+        run: |
+          chmod +x scripts/*.sh || true
+          bash scripts/pipeline_entry.sh "${TARGET_STAGE}"
+
+      - name: Upload Pipeline Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: boltcraft-run-${{ github.run_number }}
+          path: artifacts_out/
+          if-no-files-found: ignore
+          retention-days: 14
